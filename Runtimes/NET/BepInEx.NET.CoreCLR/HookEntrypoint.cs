@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using BepInEx.Logging;
 using BepInEx.NET.CoreCLR;
 using BepInEx.NET.Shared;
@@ -117,6 +118,27 @@ internal class StartupHook
 
         if (File.Exists(dllFilename))
             return dllFilename;
+
+        try
+        {
+            string directory = Path.GetDirectoryName(executableFilename);
+
+            if (directory != null)
+            {
+                const string runtimeConfigSuffix = ".runtimeconfig.json";
+
+                string[] candidates = Directory.GetFiles(directory, "*" + runtimeConfigSuffix)
+                                               .Select(config => config.Substring(0, config.Length - runtimeConfigSuffix.Length) + ".dll")
+                                               .Where(File.Exists)
+                                               .ToArray();
+
+                if (candidates.Length == 1)
+                    return candidates[0];
+            }
+        }
+        catch (Exception)
+        {
+        }
 
         return null;
     }
