@@ -1,4 +1,21 @@
-﻿<p align="center">
+﻿# BepInEx (Desktop Survivors 98 fork)
+
+Fork of BepInEx 6.0.0-be.697 (commit `5362580`) for *Desktop Survivors 98* and [Mod98](https://github.com/ostia27/mod98).
+
+Changes on branch `ds98`:
+- `Runtimes/NET/BepInEx.NET.CoreCLR/HookEntrypoint.cs`: when `<exe>.dll` does not exist (`DS98.exe` launches `Desktop Survivors 98.dll`), falls back to the sibling `.dll` that has a matching `.runtimeconfig.json`.
+
+Build the CoreCLR startup hook:
+
+```bash
+dotnet build Runtimes/NET/BepInEx.NET.CoreCLR/BepInEx.NET.CoreCLR.csproj -c Release -f net6.0
+```
+
+Output: `Runtimes/NET/BepInEx.NET.CoreCLR/bin/NET.CoreCLR/net6.0/BepInEx.NET.CoreCLR.dll` (copy to `<game>/BepInEx/core/`).
+
+---
+
+<p align="center">
     <img src="https://avatars2.githubusercontent.com/u/39589027?s=256">
 </p>
 
