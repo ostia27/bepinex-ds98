@@ -1,4 +1,21 @@
-﻿<p align="center">
+﻿# bepinex-ds98
+
+My BepInEx 6 fork for Desktop Survivors 98 (based on 6.0.0-be.697 / `5362580`), made for [Mod98](https://github.com/ostia27/mod98).
+
+Upstream BepInEx couldn't load the game because `DS98.exe` runs `Desktop Survivors 98.dll` instead of `DS98.dll`, and editing `runtimeconfig.json` breaks mod managers like r2modman. So the `ds98` branch adds a small Rust `d3d11.dll` proxy (`Native/DS98.D3D11Shim`) that hooks into the already-running `coreclr.dll` and calls into `BepInEx.NET.CoreCLR.dll`, plus support for `--doorstop-target` / `--doorstop-enable` flags.
+
+Building:
+
+```bash
+dotnet build Runtimes/NET/BepInEx.NET.CoreCLR/BepInEx.NET.CoreCLR.csproj -c Release -f net6.0
+cargo build --manifest-path Native/DS98.D3D11Shim/Cargo.toml --release
+```
+
+Drop `BepInEx.NET.CoreCLR.dll` into `BepInEx/core/` and `d3d11.dll` next to `DS98.exe`.
+
+---
+
+<p align="center">
     <img src="https://avatars2.githubusercontent.com/u/39589027?s=256">
 </p>
 

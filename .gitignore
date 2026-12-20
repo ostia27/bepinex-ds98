@@ -289,3 +289,5 @@ __pycache__/
 
 # Cake binaries
 tools/
+Native/DS98.D3D11Shim/target/
+
